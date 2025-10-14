@@ -1,8 +1,18 @@
+"""
+Game model for the crowdfunding platform.
+
+This module defines the Game model representing games that can be funded on the platform.
+"""
 from . import db
 from .base import BaseModel
 from sqlalchemy.orm import validates, relationship
 
 class Game(BaseModel):
+    """
+    Represents a game available for crowdfunding.
+    
+    A game has a title, description, star rating, and belongs to both a category and publisher.
+    """
     __tablename__ = 'games'
     
     id = db.Column(db.Integer, primary_key=True)
@@ -19,19 +29,57 @@ class Game(BaseModel):
     publisher = relationship("Publisher", back_populates="games")
     
     @validates('title')
-    def validate_name(self, key, name):
+    def validate_name(self, key: str, name: str) -> str:
+        """
+        Validate the game title.
+        
+        Args:
+            key: The name of the attribute being validated
+            name: The title value to validate
+            
+        Returns:
+            The validated title
+            
+        Raises:
+            ValueError: If the title is invalid
+        """
         return self.validate_string_length('Game title', name, min_length=2)
     
     @validates('description')
-    def validate_description(self, key, description):
+    def validate_description(self, key: str, description: str | None) -> str | None:
+        """
+        Validate the game description.
+        
+        Args:
+            key: The name of the attribute being validated
+            description: The description value to validate
+            
+        Returns:
+            The validated description or None
+            
+        Raises:
+            ValueError: If the description is invalid
+        """
         if description is not None:
             return self.validate_string_length('Description', description, min_length=10, allow_none=True)
         return description
     
-    def __repr__(self):
+    def __repr__(self) -> str:
+        """
+        Return a string representation of the game.
+        
+        Returns:
+            A string describing the game with its title and ID
+        """
         return f'<Game {self.title}, ID: {self.id}>'
 
-    def to_dict(self):
+    def to_dict(self) -> dict:
+        """
+        Convert the game object to a dictionary.
+        
+        Returns:
+            A dictionary representation of the game with nested publisher and category objects
+        """
         return {
             'id': self.id,
             'title': self.title,

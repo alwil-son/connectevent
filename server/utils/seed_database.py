@@ -1,3 +1,9 @@
+"""
+Database seeding utility for the crowdfunding platform.
+
+This module provides functions to populate the database with initial game, category,
+and publisher data from CSV files.
+"""
 import csv
 import os
 import random
@@ -5,7 +11,7 @@ from flask import Flask
 from models import db, Category, Game, Publisher
 from utils.database import init_db
 
-def create_app():
+def create_app() -> Flask:
     """Create and configure Flask app for database operations"""
     app = Flask(__name__)
 
@@ -14,8 +20,13 @@ def create_app():
     
     return app
 
-def create_games():
-    """Create games, categories and publishers from CSV data for crowd funding platform"""
+def create_games() -> None:
+    """
+    Create games, categories and publishers from CSV data for crowd funding platform.
+    
+    Reads game data from a CSV file and creates corresponding database records.
+    Also creates associated category and publisher records as needed.
+    """
     app = create_app()
     
     with app.app_context():
@@ -77,7 +88,12 @@ def create_games():
             
         print(f"Added {game_count} games with {len(categories)} categories and {len(publishers)} publishers")
 
-def seed_database():
+def seed_database() -> None:
+    """
+    Seed the database with initial data.
+    
+    This is the main entry point for database seeding operations.
+    """
     create_games()
 
 if __name__ == '__main__':

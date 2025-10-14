@@ -1,1 +1,5 @@
-# This file makes the tests directory a Python package
+"""
+Test suite for the crowdfunding platform API.
+
+This package contains all unit tests for the Flask API endpoints and models.
+"""

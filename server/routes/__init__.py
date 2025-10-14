@@ -1,1 +1,5 @@
-# This file makes the routes directory a Python package
+"""
+API routes for the crowdfunding platform.
+
+This package contains all Flask blueprint definitions for the API endpoints.
+"""
