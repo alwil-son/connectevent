@@ -1,9 +1,24 @@
+/**
+ * Astro middleware for proxying API requests to the backend server.
+ * 
+ * This module intercepts requests to /api/* endpoints and forwards them
+ * to the Flask backend server.
+ */
 import { defineMiddleware } from "astro:middleware";
 
 // Get server URL from environment variable with fallback for local development
 const API_SERVER_URL = process.env.API_SERVER_URL || 'http://localhost:5100';
 
-// Middleware to handle API requests
+/**
+ * Middleware function to handle API request proxying.
+ * 
+ * Forwards any requests to /api/* endpoints to the backend Flask server
+ * and returns the response to the client.
+ * 
+ * @param context - The Astro middleware context
+ * @param next - Function to call the next middleware in the chain
+ * @returns Response from the API server or error response
+ */
 export const onRequest = defineMiddleware(async (context, next) => {
   
   // Guard clause: if not an API request, pass through to regular Astro handling

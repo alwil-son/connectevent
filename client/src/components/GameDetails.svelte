@@ -1,4 +1,10 @@
 <script lang="ts">
+    /**
+     * GameDetails component for displaying detailed information about a game.
+     * 
+     * This component can accept either a game object directly or a gameId
+     * to fetch the game details from the API.
+     */
     import { onMount } from "svelte";
     
     interface Game {
@@ -52,7 +58,12 @@
         }
     });
 
-    // Function to render stars based on rating
+    /**
+     * Renders a star rating as a string of star characters.
+     * 
+     * @param rating - The numeric rating (0-5) or null if not yet rated
+     * @returns A string representation of the rating using star characters
+     */
     function renderStarRating(rating: number | null): string {
         if (rating === null) return "Not yet rated";
         

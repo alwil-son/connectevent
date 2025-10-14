@@ -1,3 +1,8 @@
+"""
+Database models for the crowdfunding platform.
+
+This package contains all SQLAlchemy model definitions and database initialization functions.
+"""
 from flask_sqlalchemy import SQLAlchemy
 
 db = SQLAlchemy()
@@ -7,7 +12,7 @@ from .category import Category
 from .game import Game
 from .publisher import Publisher
 
-def init_db(app, testing: bool = False):
+def init_db(app, testing: bool = False) -> None:
     """Initialize the database
     
     Args:

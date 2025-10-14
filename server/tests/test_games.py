@@ -1,3 +1,9 @@
+"""
+Unit tests for the games API routes.
+
+This module contains test cases for the games endpoints including retrieval
+of all games and individual games by ID.
+"""
 import unittest
 import json
 from typing import Dict, List, Any, Optional
@@ -6,6 +12,7 @@ from models import Game, Publisher, Category, db, init_db
 from routes.games import games_bp
 
 class TestGamesRoutes(unittest.TestCase):
+    """Test cases for the games API endpoints."""
     # Test data as complete objects
     TEST_DATA: Dict[str, Any] = {
         "publishers": [

@@ -1,4 +1,10 @@
 <script lang="ts">
+    /**
+     * GameList component for displaying a grid of featured games.
+     * 
+     * This component fetches and displays a list of games from the API,
+     * with loading states, error handling, and responsive grid layout.
+     */
     import { onMount } from "svelte";
 
     interface Game {
@@ -13,6 +19,11 @@
     let loading = true;
     let error: string | null = null;
 
+    /**
+     * Fetches the list of games from the API.
+     * 
+     * Updates the component state with the fetched games or error message.
+     */
     const fetchGames = async () => {
         loading = true;
         try {
